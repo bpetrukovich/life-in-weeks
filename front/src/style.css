@@ -12,8 +12,10 @@ body {
 }
 
 #app {
+  box-sizing: border-box;
   padding: 24px;
-  max-width: 100vw;
+  width: 100%;
+  max-width: 1600px;
 }
 
 h1 {
@@ -28,7 +30,7 @@ h1 {
   grid-template-columns: repeat(52, 1fr);
   grid-auto-rows: 14px;
   gap: 2px;
-  width: min(96vw, 1600px);
+  width: 100%;
 }
 
 .cell {
