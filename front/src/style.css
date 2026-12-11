@@ -29,8 +29,6 @@ h1 {
   grid-auto-rows: 14px;
   gap: 2px;
   width: min(96vw, 1600px);
-  max-height: 80vh;
-  overflow-y: auto;
 }
 
 .cell {
