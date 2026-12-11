@@ -25,10 +25,55 @@ h1 {
   color: #333;
 }
 
+#board {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  grid-template-rows: 16px 1fr;
+  gap: 4px 6px;
+}
+
 #grid {
   display: grid;
+  grid-column: 2;
+  grid-row: 2;
   gap: 2px;
   width: 100%;
+}
+
+#top-axis {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  gap: 2px;
+}
+
+#left-axis {
+  display: grid;
+  grid-column: 1;
+  grid-row: 2;
+  gap: 2px;
+}
+
+.axis-label {
+  font-size: 8px;
+  line-height: 14px;
+  color: #999;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.axis-label.top {
+  text-align: center;
+}
+
+.axis-label.left {
+  text-align: right;
+  padding-right: 4px;
+}
+
+.axis-label.decade {
+  font-weight: 600;
+  color: #555;
 }
 
 .cell {
@@ -45,5 +90,11 @@ h1 {
   }
   .cell {
     background: #2a2a30;
+  }
+  .axis-label {
+    color: #777;
+  }
+  .axis-label.decade {
+    color: #bbb;
   }
 }

@@ -18,7 +18,14 @@ const decadeTracks = Array.from({ length: ROWS / YEARS_PER_DECADE }, (_, d) =>
 ).join(' ')
 
 const app = document.querySelector<HTMLDivElement>('#app')!
-app.innerHTML = `<h1>life in weeks</h1><div id="grid"></div>`
+app.innerHTML = `
+  <h1>life in weeks</h1>
+  <div id="board">
+    <div id="top-axis"></div>
+    <div id="left-axis"></div>
+    <div id="grid"></div>
+  </div>
+`
 
 const grid = document.querySelector<HTMLDivElement>('#grid')!
 grid.style.gridTemplateColumns = monthTracks
@@ -39,3 +46,29 @@ for (let i = 0; i < COLS * ROWS; i++) {
   frag.appendChild(cell)
 }
 grid.appendChild(frag)
+
+const topAxis = document.querySelector<HTMLDivElement>('#top-axis')!
+topAxis.style.gridTemplateColumns = monthTracks
+const topFrag = document.createDocumentFragment()
+for (let m = 0; m < COLS / WEEKS_PER_MONTH; m++) {
+  const label = document.createElement('div')
+  label.className = 'axis-label top'
+  label.textContent = String(m * WEEKS_PER_MONTH + 1)
+  label.style.gridColumn = `${m * (WEEKS_PER_MONTH + 1) + 1} / span ${WEEKS_PER_MONTH}`
+  topFrag.appendChild(label)
+}
+topAxis.appendChild(topFrag)
+
+const leftAxis = document.querySelector<HTMLDivElement>('#left-axis')!
+leftAxis.style.gridTemplateRows = decadeTracks
+const leftFrag = document.createDocumentFragment()
+for (let y = 0; y < ROWS; y++) {
+  const decade = Math.floor(y / YEARS_PER_DECADE)
+  const row = decade * (YEARS_PER_DECADE + 1) + (y % YEARS_PER_DECADE) + 1
+  const label = document.createElement('div')
+  label.className = 'axis-label left' + (y % YEARS_PER_DECADE === 0 ? ' decade' : '')
+  label.textContent = String(y)
+  label.style.gridRow = String(row)
+  leftFrag.appendChild(label)
+}
+leftAxis.appendChild(leftFrag)
