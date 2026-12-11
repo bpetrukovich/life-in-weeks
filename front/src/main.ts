@@ -26,7 +26,6 @@ const decadeTracks = Array.from({ length: ROWS / YEARS_PER_DECADE }, (_v, _i) =>
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 app.innerHTML = `
-  <h1>life in weeks</h1>
   <div id="board">
     <div id="grid"></div>
   </div>
