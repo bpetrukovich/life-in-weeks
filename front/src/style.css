@@ -13,12 +13,10 @@ body {
 
 #app {
   box-sizing: border-box;
-  padding: 24px;
+  padding: 14px 24px;
   width: 100%;
   max-width: 1600px;
 }
-
-
 
 #board {
   display: grid;
