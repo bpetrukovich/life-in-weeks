@@ -72,6 +72,14 @@ h1 {
   border-radius: 2px;
 }
 
+.cell.passed {
+  background: #4a6fa5;
+}
+
+.cell.current {
+  background: #e0b348;
+}
+
 @media (prefers-color-scheme: dark) {
   body {
     background: #16161a;
@@ -81,6 +89,12 @@ h1 {
   }
   .cell {
     background: #2a2a30;
+  }
+  .cell.passed {
+    background: #3b5a8c;
+  }
+  .cell.current {
+    background: #b3913a;
   }
   .axis-label {
     color: #777;
