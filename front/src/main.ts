@@ -13,9 +13,8 @@ const monthTracks = Array.from({ length: COLS / WEEKS_PER_MONTH }, (_, m) =>
   (m < COLS / WEEKS_PER_MONTH - 1 ? ` ${MONTH_GAP}px` : ''),
 ).join(' ')
 
-const decadeTracks = Array.from({ length: ROWS / YEARS_PER_DECADE }, (_, d) =>
-  Array(YEARS_PER_DECADE).fill(`${ROW_HEIGHT}px`).join(' ') +
-  (d < ROWS / YEARS_PER_DECADE - 1 ? ` ${DECADE_GAP}px` : ''),
+const decadeTracks = Array.from({ length: ROWS / YEARS_PER_DECADE }, (_v, _i) =>
+  `${DECADE_GAP}px ${Array(YEARS_PER_DECADE).fill(`${ROW_HEIGHT}px`).join(' ')}`,
 ).join(' ')
 
 const monthNames = Array.from({ length: COLS / WEEKS_PER_MONTH }, (_, m) => {
@@ -29,7 +28,6 @@ app.innerHTML = `
   <h1>life in weeks</h1>
   <div id="board">
     <div id="top-axis"></div>
-    <div id="left-axis"></div>
     <div id="grid"></div>
   </div>
 `
@@ -45,7 +43,7 @@ for (let i = 0; i < COLS * ROWS; i++) {
   const month = Math.floor(week / WEEKS_PER_MONTH)
   const col = month * (WEEKS_PER_MONTH + 1) + (week % WEEKS_PER_MONTH) + 1
   const decade = Math.floor(year / YEARS_PER_DECADE)
-  const row = decade * (YEARS_PER_DECADE + 1) + (year % YEARS_PER_DECADE) + 1
+  const row = decade * (YEARS_PER_DECADE + 1) + (year % YEARS_PER_DECADE) + 2
   const cell = document.createElement('div')
   cell.className = 'cell'
   cell.style.gridColumn = String(col)
@@ -66,15 +64,13 @@ for (let m = 0; m < COLS / WEEKS_PER_MONTH; m++) {
 }
 topAxis.appendChild(topFrag)
 
-const leftAxis = document.querySelector<HTMLDivElement>('#left-axis')!
-leftAxis.style.gridTemplateRows = decadeTracks
-const leftFrag = document.createDocumentFragment()
+const decadeFrag = document.createDocumentFragment()
 for (let d = 0; d < ROWS / YEARS_PER_DECADE; d++) {
-  const row = d * (YEARS_PER_DECADE + 1) + 1
   const label = document.createElement('div')
-  label.className = 'axis-label left'
+  label.className = 'axis-label decade'
   label.textContent = String(d * YEARS_PER_DECADE)
-  label.style.gridRow = String(row)
-  leftFrag.appendChild(label)
+  label.style.gridColumn = '1'
+  label.style.gridRow = String(d * (YEARS_PER_DECADE + 1) + 1)
+  decadeFrag.appendChild(label)
 }
-leftAxis.appendChild(leftFrag)
+grid.appendChild(decadeFrag)
