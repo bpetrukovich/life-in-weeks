@@ -1,3 +1,5 @@
+import './style.css'
+
 const COLS = 90
 const ROWS = 52
 
