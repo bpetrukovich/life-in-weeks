@@ -4,7 +4,7 @@ const COLS = 52
 const ROWS = 90
 const WEEKS_PER_MONTH = 4
 const YEARS_PER_DECADE = 10
-const MONTH_GAP = 8
+const MONTH_GAP = 0
 const DECADE_GAP = 16
 const ROW_HEIGHT = 16
 

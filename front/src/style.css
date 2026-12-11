@@ -35,7 +35,7 @@ h1 {
   display: grid;
   grid-column: 1;
   grid-row: 2;
-  gap: 2px;
+  gap: 3px;
   width: 100%;
 }
 
@@ -43,7 +43,7 @@ h1 {
   display: grid;
   grid-column: 1;
   grid-row: 1;
-  gap: 2px;
+  gap: 3px;
 }
 
 .axis-label {
