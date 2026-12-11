@@ -25,21 +25,17 @@ h1 {
 
 #grid {
   display: grid;
-  grid-template-columns: repeat(90, 1fr);
-  grid-template-rows: repeat(52, 1fr);
-  grid-auto-flow: column;
+  grid-template-columns: repeat(52, 1fr);
+  grid-auto-rows: 14px;
   gap: 2px;
   width: min(96vw, 1600px);
-  height: min(55.47vw, 924px);
+  max-height: 80vh;
+  overflow-y: auto;
 }
 
 .cell {
   background: #e6e6e6;
   border-radius: 2px;
-}
-
-.cell:nth-child(52n + 1) {
-  background: #d0d0d0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -51,8 +47,5 @@ h1 {
   }
   .cell {
     background: #2a2a30;
-  }
-  .cell:nth-child(52n + 1) {
-    background: #3a3a42;
   }
 }

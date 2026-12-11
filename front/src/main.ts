@@ -1,7 +1,7 @@
 import './style.css'
 
-const COLS = 90
-const ROWS = 52
+const COLS = 52
+const ROWS = 90
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 app.innerHTML = `<h1>life in weeks</h1><div id="grid"></div>`
