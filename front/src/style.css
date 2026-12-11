@@ -29,7 +29,7 @@ h1 {
   grid-auto-rows: 1fr;
   gap: 2px;
   width: min(90vw, 720px);
-  aspect-ratio: 90 / 52;
+  height: min(52vw, 416px);
 }
 
 .cell {
